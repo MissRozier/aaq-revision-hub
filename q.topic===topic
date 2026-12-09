@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+<title>OCR AAQ Applied Science Revision Hub</title>
+ 
+<style>
+ 
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+ 
+body{
+background:#f4f6f9;
+padding:20px;
+}
+ 
+.container{
+max-width:1000px;
+margin:auto;
+}
+ 
+header{
+text-align:center;
+margin-bottom:20px;
+}
+ 
+h1{
+color:#0c4a6e;
+}
+ 
+.card{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 2px 8px rgba(0,0,0,0.12);
+margin-bottom:20px;
+}
+ 
+button{
+background:#0284c7;
+color:white;
+border:none;
+padding:10px 18px;
+margin:5px;
+border-radius:8px;
+cursor:pointer;
+}
+ 
+button:hover{
+background:#0369a1;
+}
+ 
+.question{
+font-size:1.4rem;
+font-weight:bold;
+margin-bottom:15px;
+}
+ 
+.answer{
+display:none;
+margin-top:15px;
+padding:15px;
+background:#ecfeff;
+border-left:5px solid #06b6d4;
+}
+ 
+.stats{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+ 
+.stat{
+background:white;
+padding:10px;
+border-radius:8px;
+}
+ 
+select{
+padding:8px;
+margin:10px;
+}
+ 
+.correct{
+background:#22c55e;
+}
+ 
+.incorrect{
+background:#ef4444;
+}
+ 
+</style>
+</head>
+ 
+<body>
+ 
+<div class="container">
+ 
+<header>
+ 
+<h1>OCR Applied Science AAQ Revision Hub</h1>
+ 
+<p>
+F180 Fundamentals in Science
+</p>
+ 
+</header>
+ 
+<div class="card">
+ 
+<h2>Settings</h2>
+ 
+<select id="topicSelect">
+ 
+<option value="all">All Topics</option>
+ 
+<option value="cell">
+Cell Structure &amp; Function
+</option>
+ 
+<option value="molecules">
+Biological Molecules
+</option>
+ 
+</select>
+ 
+<button onclick="nextQuestion()">
+Random Question
+</button>
+ 
+<button onclick="toggleAnswer()">
+Show Answer
+</button>
+ 
+</div>
+ 
+<div class="card">
+ 
+<div id="question" class="question">
+Click Random Question
+</div>
+ 
+<div id="answer" class="answer">
+Answer appears here.
+</div>
+ 
+</div>
+ 
+<div class="card">
+ 
+<h2>Self Assessment</h2>
+ 
+<button class="correct" onclick="markCorrect()">
+I Got It Right
+</button>
+ 
+<button class="incorrect" onclick="markWrong()">
+I Got It Wrong
+</button>
+ 
+</div>
+ 
+<div class="stats">
+ 
+<div class="stat">
+Questions Seen:
+<span id="seen">0</span>
+</div>
+ 
+<div class="stat">
+Correct:
+<span id="correct">0</span>
+</div>
+ 
+<div class="stat">
+Incorrect:
+<span id="wrong">0</span>
+</div>
+ 
+<div class="stat">
+Accuracy:
+<span id="accuracy">0%</span>
+</div>
+ 
+</div>
+ 
+</div>
+ 
+<script>
+ 
+const questionBank = [
+ 
+{
+topic:"cell",
+q:"What is the smallest unit of life?",
+a:"Cell"
+},
+ 
+{
+topic:"cell",
+q:"What is ATP?",
+a:"Adenosine Triphosphate"
+},
+ 
+{
+topic:"cell",
+q:"What is the function of mitochondria?",
+a:"Site of aerobic respiration"
+},
+ 
+{
+topic:"molecules",
+q:"What is the monomer of proteins?",
+a:"Amino acid"
+},
+ 
+{
+topic:"molecules",
+q:"What reagent is used in Benedict's test?",
+a:"Benedict's reagent"
+},
+ 
+{
+topic:"molecules",
+q:"What bond joins amino acids?",
+a:"Peptide bond"
+}
+ 
+];
+ 
+let currentQuestion = null;
+ 
+let seen = 0;
+let correct = 0;
+let wrong = 0;
+ 
+function nextQuestion(){
+ 
+const topic =
+document.getElementById(
+'topicSelect'
+).value;
+ 
+let filtered =
+questionBank;
+ 
+if(topic!=="all"){
+filtered =
+questionBank.filter(
+q=>q.topic===topic
+);
+}
+ 
+currentQuestion =
+filtered[
+Math.floor(
+Math.random()*filtered.length
+)
+];
+ 
+document.getElementById(
+'question'
+).innerText =
+currentQuestion.q;
+ 
+document.getElementById(
+'answer'
+).innerText =
+currentQuestion.a;
+ 
+document.getElementById(
+'answer'
+).style.display =
+'none';
+ 
+seen++;
+ 
+updateStats();
+ 
+}
+ 
+function toggleAnswer(){
+ 
+const answer =
+document.getElementById(
+'answer'
+);
+ 
+if(answer.style.display==='none'){
+answer.style.display='block';
+}else{
+answer.style.display='none';
+}
+ 
+}
+ 
+function markCorrect(){
+correct++;
+updateStats();
+}
+ 
+function markWrong(){
+wrong++;
+updateStats();
+}
+ 
+function updateStats(){
+ 
+document.getElementById(
+'seen'
+).innerText=seen;
+ 
+document.getElementById(
+'correct'
+).innerText=correct;
+ 
+document.getElementById(
+'wrong'
+).innerText=wrong;
+ 
+let total =
+correct+wrong;
+ 
+let accuracy =
+total===0
+?0
+:Math.round(
+(correct/total)*100
+);
+ 
+document.getElementById(
+'accuracy'
+).innerText=
+accuracy+"%";
+ 
+}
+ 
+</script>
+ 
+</body>
+</html>
