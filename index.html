@@ -189,161 +189,263 @@ Accuracy:
 <span id="accuracy">0%</span>
 </div>
  
-</div>
- 
-</div>
- 
-<script>
- 
 const questionBank = [
- 
-{
-topic:"cell",
-q:"What is the smallest unit of life?",
-a:"Cell"
-},
- 
-{
-topic:"cell",
-q:"What is ATP?",
-a:"Adenosine Triphosphate"
-},
- 
-{
-topic:"cell",
-q:"What is the function of mitochondria?",
-a:"Site of aerobic respiration"
-},
- 
-{
-topic:"molecules",
-q:"What is the monomer of proteins?",
-a:"Amino acid"
-},
- 
-{
-topic:"molecules",
-q:"What reagent is used in Benedict's test?",
-a:"Benedict's reagent"
-},
- 
-{
-topic:"molecules",
-q:"What bond joins amino acids?",
-a:"Peptide bond"
-}
- 
-];
- 
-let currentQuestion = null;
- 
-let seen = 0;
-let correct = 0;
-let wrong = 0;
- 
-function nextQuestion(){
- 
-const topic =
-document.getElementById(
-'topicSelect'
-).value;
- 
-let filtered =
-questionBank;
- 
-if(topic!=="all"){
-filtered =
-questionBank.filter(
-q=>q.topic===topic
-);
-}
- 
-currentQuestion =
-filtered[
-Math.floor(
-Math.random()*filtered.length
-)
-];
- 
-document.getElementById(
-'question'
-).innerText =
-currentQuestion.q;
- 
-document.getElementById(
-'answer'
-).innerText =
-currentQuestion.a;
- 
-document.getElementById(
-'answer'
-).style.display =
-'none';
- 
-seen++;
- 
-updateStats();
- 
-}
- 
-function toggleAnswer(){
- 
-const answer =
-document.getElementById(
-'answer'
-);
- 
-if(answer.style.display==='none'){
-answer.style.display='block';
-}else{
-answer.style.display='none';
-}
- 
-}
- 
-function markCorrect(){
-correct++;
-updateStats();
-}
- 
-function markWrong(){
-wrong++;
-updateStats();
-}
- 
-function updateStats(){
- 
-document.getElementById(
-'seen'
-).innerText=seen;
- 
-document.getElementById(
-'correct'
-).innerText=correct;
- 
-document.getElementById(
-'wrong'
-).innerText=wrong;
- 
-let total =
-correct+wrong;
- 
-let accuracy =
-total===0
-?0
-:Math.round(
-(correct/total)*100
-);
- 
-document.getElementById(
-'accuracy'
-).innerText=
-accuracy+"%";
- 
-}
- 
-</script>
- 
-</body>
-</html>
 
+{
+id: 1,
+topic: "Cell Structure",
+subtopic: "Cell Theory",
+question: "What is the smallest unit of life?",
+answers: ["cell"]
+},
+
+{
+id: 2,
+topic: "Cell Structure",
+subtopic: "Cell Theory",
+question: "What are the three principles of cell theory?",
+answers: [
+"all living organisms are made of cells cells are the basic unit of life cells arise from pre existing cells"
+]
+},
+
+{
+id: 3,
+topic: "Cell Structure",
+subtopic: "Cell Theory",
+question: "Who first observed cells using a microscope?",
+answers: [
+"robert hooke",
+"hooke"
+]
+},
+
+{
+id: 4,
+topic: "Cell Structure",
+subtopic: "Cell Theory",
+question: "Why are cells described as the basic unit of life?",
+answers: [
+"all life processes occur within cells"
+]
+},
+
+{
+id: 5,
+topic: "Cell Structure",
+subtopic: "Cell Theory",
+question: "What characteristic do all living cells share?",
+answers: [
+"they contain cytoplasm and a cell membrane",
+"cytoplasm and cell membrane"
+]
+},
+
+{
+id: 6,
+topic: "Cell Structure",
+subtopic: "Cell Theory",
+question: "Why is microscopy important in biology?",
+answers: [
+"it allows cells and organelles to be observed"
+]
+},
+
+{
+id: 7,
+topic: "Cell Structure",
+subtopic: "Cell Theory",
+question: "What is meant by the term specialised cell?",
+answers: [
+"a cell adapted to carry out a particular function"
+]
+},
+
+{
+id: 8,
+topic: "Cell Structure",
+subtopic: "Cell Theory",
+question: "What is differentiation?",
+answers: [
+"the process by which cells become specialised"
+]
+},
+
+{
+id: 9,
+topic: "Cell Structure",
+subtopic: "Cell Theory",
+question: "At what stage do most animal cells become specialised?",
+answers: [
+"early in development"
+]
+},
+
+{
+id: 10,
+topic: "Cell Structure",
+subtopic: "Cell Theory",
+question: "Why do specialised cells contain different numbers of organelles?",
+answers: [
+"different functions require different levels of activity"
+]
+},
+
+{
+id: 11,
+topic: "Cell Structure",
+subtopic: "Microscopy",
+question: "What is magnification?",
+answers: [
+"the number of times larger an image is than the actual object"
+]
+},
+
+{
+id: 12,
+topic: "Cell Structure",
+subtopic: "Microscopy",
+question: "What is resolution?",
+answers: [
+"the ability to distinguish two close points as separate"
+]
+},
+
+{
+id: 13,
+topic: "Cell Structure",
+subtopic: "Microscopy",
+question: "State the formula linking image size, actual size and magnification.",
+answers: [
+"magnification=image size/actual size",
+"image size divided by actual size"
+]
+},
+
+{
+id: 14,
+topic: "Cell Structure",
+subtopic: "Microscopy",
+question: "Calculate magnification if an image is 40 mm and the actual object is 20 μm.",
+answers: [
+"2000",
+"x2000"
+]
+},
+
+{
+id: 15,
+topic: "Cell Structure",
+subtopic: "Microscopy",
+question: "What units are commonly used to measure cells?",
+answers: [
+"millimetres micrometres and nanometres",
+"mm μm nm"
+]
+},
+
+{
+id: 16,
+topic: "Cell Structure",
+subtopic: "Microscopy",
+question: "How many micrometres are in one millimetre?",
+answers: [
+"1000"
+]
+},
+
+{
+id: 17,
+topic: "Cell Structure",
+subtopic: "Microscopy",
+question: "How many nanometres are in one micrometre?",
+answers: [
+"1000"
+]
+},
+
+{
+id: 18,
+topic: "Cell Structure",
+subtopic: "Microscopy",
+question: "Which microscope uses visible light?",
+answers: [
+"light microscope"
+]
+},
+
+{
+id: 19,
+topic: "Cell Structure",
+subtopic: "Microscopy",
+question: "Which microscope uses electrons?",
+answers: [
+"electron microscope"
+]
+},
+
+{
+id: 20,
+topic: "Cell Structure",
+subtopic: "Microscopy",
+question: "Which microscope provides the highest resolution?",
+answers: [
+"electron microscope"
+]
+},
+
+{
+id: 21,
+topic: "Cell Structure",
+subtopic: "Microscopy",
+question: "Give one advantage of a light microscope.",
+answers: [
+"living specimens can be observed",
+"can observe living cells"
+]
+},
+
+{
+id: 22,
+topic: "Cell Structure",
+subtopic: "Microscopy",
+question: "Give one limitation of a light microscope.",
+answers: [
+"lower resolution",
+"low resolution"
+]
+},
+
+{
+id: 23,
+topic: "Cell Structure",
+subtopic: "Microscopy",
+question: "Give one advantage of an electron microscope.",
+answers: [
+"higher resolution",
+"much higher resolution and magnification"
+]
+},
+
+{
+id: 24,
+topic: "Cell Structure",
+subtopic: "Microscopy",
+question: "Why can electron microscopes reveal more cell detail?",
+answers: [
+"electrons have a much shorter wavelength than light"
+]
+},
+
+{
+id: 25,
+topic: "Cell Structure",
+subtopic: "Microscopy",
+question: "Why can't living specimens usually be viewed using an electron microscope?",
+answers: [
+"samples must be placed in a vacuum",
+"specimens must be viewed in a vacuum"
+]
+}
+
+];
